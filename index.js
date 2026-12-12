@@ -106,7 +106,7 @@ class Peer extends stream.Duplex {
 
     // We prefer feature detection whenever possible, but sometimes that's not
     // possible for certain implementations.
-    this._isReactNativeWebrtc = typeof this._pc._peerConnectionId === 'number'
+    this._isReactNativeWebrtc = typeof this._pc._peerConnectionId === 'number' || typeof this._pc._pcId === 'number'
 
     this._pc.oniceconnectionstatechange = () => {
       this._onIceStateChange()
